@@ -1,0 +1,171 @@
+/* ============================================================
+ * AegisAI Design Tokens & Shared Surface Rules
+ * Offline-first, crisp layered depth, accessible contrast.
+ * ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Layered charcoal-slate surfaces */
+  --bg: #0b0e14;
+  --bg-elevated: #111621;
+  --surface: #151b27;
+  --surface-subtle: #1a2231;
+  --surface-hover: #1f293b;
+  --surface-input: #0e131d;
+
+  /* Hairline & inset light */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --inset-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Text (WCAG AA >= 4.5:1) */
+  --text: #f1f5f9;
+  --text-secondary: #a3b1c6;
+  --text-muted: #7c8aa1;
+
+  /* Primary interactive accent */
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(59, 130, 246, 0.34);
+  --accent-text: #93c5fd;
+
+  /* Semantic risk tones */
+  --safe: #22c55e;
+  --safe-soft: rgba(34, 197, 94, 0.11);
+  --safe-border: rgba(34, 197, 94, 0.3);
+  --safe-text: #4ade80;
+
+  --warn: #eab308;
+  --warn-soft: rgba(234, 179, 8, 0.11);
+  --warn-border: rgba(234, 179, 8, 0.32);
+  --warn-text: #facc15;
+
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.11);
+  --danger-border: rgba(239, 68, 68, 0.32);
+  --danger-text: #f87171;
+
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.11);
+  --info-border: rgba(56, 189, 248, 0.3);
+  --info-text: #7dd3fc;
+
+  /* Typography */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Concentric radii */
+  --r-sm: 7px;
+  --r-md: 11px;
+  --r-lg: 15px;
+  --r-pill: 999px;
+
+  /* Layered offset shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.44), 0 4px 12px rgba(0, 0, 0, 0.26);
+
+  /* Motion (Emil design-engineering curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 210ms;
+}
+
+:root[data-theme="light"],
+body.light-mode {
+  color-scheme: light;
+
+  --bg: #f3f5f8;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f9;
+  --surface-hover: #e7ecf4;
+  --surface-input: #f7f9fc;
+
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --inset-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-border: rgba(37, 99, 235, 0.28);
+  --accent-text: #1d4ed8;
+
+  --safe: #16a34a;
+  --safe-soft: rgba(22, 163, 74, 0.09);
+  --safe-border: rgba(22, 163, 74, 0.26);
+  --safe-text: #15803d;
+
+  --warn: #ca8a04;
+  --warn-soft: rgba(202, 138, 4, 0.1);
+  --warn-border: rgba(202, 138, 4, 0.28);
+  --warn-text: #9a6700;
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  --danger-border: rgba(220, 38, 38, 0.26);
+  --danger-text: #b91c1c;
+
+  --info: #0284c7;
+  --info-soft: rgba(2, 132, 199, 0.09);
+  --info-border: rgba(2, 132, 199, 0.26);
+  --info-text: #0369a1;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09), 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--r-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

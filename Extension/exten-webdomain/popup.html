@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisAI — Web &amp; Email Security</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">AegisAI</div>
+          <div class="brand-sub">Web &amp; email protection</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="system-pill" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="system-status">Active</span>
+        </span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="sun-icon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist" aria-label="AegisAI sections">
+      <button class="nav-tab" role="tab" type="button" id="tab-scanner" aria-selected="true" aria-controls="pane-scanner" data-tab="scanner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>Scan</span>
+      </button>
+      <button class="nav-tab" role="tab" type="button" id="tab-stats" aria-selected="false" aria-controls="pane-stats" data-tab="stats" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19h16M7 15v-4m5 4V7m5 8v-6" />
+        </svg>
+        <span>Activity</span>
+      </button>
+      <button class="nav-tab" role="tab" type="button" id="tab-blocklist" aria-selected="false" aria-controls="pane-blocklist" data-tab="blocklist" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m5.6 5.6 12.8 12.8" />
+        </svg>
+        <span>Blocklist</span>
+      </button>
+      <button class="nav-tab" role="tab" type="button" id="tab-settings" aria-selected="false" aria-controls="pane-settings" data-tab="settings" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <main class="tab-content">
+      <!-- Tab 1: Current site + Manual URL Scan + Protection Modules -->
+      <section id="pane-scanner" class="pane active" role="tabpanel" aria-labelledby="tab-scanner">
+        <div class="overview-grid">
+          <div class="panel">
+            <div class="current-site-top">
+              <div class="current-site-meta">
+                <div class="verdict-row">
+                  <h1 id="score-level" class="verdict-label">Checking page…</h1>
+                </div>
+                <div id="score-host" class="domain-host">Reading active tab</div>
+              </div>
+              <div class="score-dial" aria-label="Risk score">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                  <path class="score-track" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="score-arc" class="score-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <span id="score-text" class="score-number">0</span>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <span id="score-https" class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                <span id="score-https-text">Protocol</span>
+              </span>
+              <span id="score-model-badge" class="chip">Heuristic check</span>
+            </div>
+
+            <div class="site-detail-bar">
+              <div class="site-detail-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span id="domain-age-label" class="site-detail-text">Checking domain age…</span>
+              </div>
+              <span id="domain-age-cert" class="site-detail-sub"></span>
+            </div>
+          </div>
+
+          <div class="module-list" aria-label="Protection modules">
+            <div class="module-row">
+              <div class="module-info">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="module-name">Web Shield</div>
+                  <div class="module-desc">Link hover &amp; site blocking</div>
+                </div>
+              </div>
+              <span id="mod-web-state" class="module-state">On</span>
+            </div>
+
+            <div class="module-row">
+              <div class="module-info">
+                <div class="module-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="module-name">Gmail Scanner</div>
+                  <div class="module-desc" id="mod-email-desc">On-device email &amp; IP checks</div>
+                </div>
+              </div>
+              <span id="mod-email-state" class="module-state">On</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="scan-form" class="input-row" novalidate>
+          <label for="scan-url-input" class="sr-only">URL to check</label>
+          <input id="scan-url-input" class="text-input" type="text" placeholder="Check a URL (e.g. example.com/login)" autocomplete="off" spellcheck="false" />
+          <button id="scan-btn" class="btn btn-primary" type="submit">Scan URL</button>
+        </form>
+        <div id="scan-feedback" class="inline-feedback" role="alert"></div>
+
+        <div id="scan-result" class="result-box panel" aria-live="polite">
+          <div class="result-header">
+            <span id="result-badge" class="chip chip-safe">Safe</span>
+            <span id="result-score-text" class="result-score">0 / 100</span>
+          </div>
+          <p id="result-summary" class="result-summary"></p>
+          <div id="result-flags" class="signal-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Combined Activity -->
+      <section id="pane-stats" class="pane" role="tabpanel" aria-labelledby="tab-stats" hidden>
+        <div class="activity-grid">
+          <div class="stat-card">
+            <div id="stat-scanned" class="stat-value">0</div>
+            <div class="stat-label">URLs checked</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-threats" class="stat-value is-warn">0</div>
+            <div class="stat-label">Web threats</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-blocked" class="stat-value is-danger">0</div>
+            <div class="stat-label">Sites blocked</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-emails" class="stat-value">0</div>
+            <div class="stat-label">Emails scanned</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <span>Recent URL checks</span>
+          <span id="recent-count" class="site-detail-sub">0</span>
+        </div>
+        <div id="scan-list" class="row-list"></div>
+
+        <div class="section-heading" style="margin-top: 16px;">
+          <span>Recent Gmail checks</span>
+          <span id="email-recent-count" class="site-detail-sub">0</span>
+        </div>
+        <div id="email-scan-list" class="row-list"></div>
+      </section>
+
+      <!-- Tab 3: Blocklist -->
+      <section id="pane-blocklist" class="pane" role="tabpanel" aria-labelledby="tab-blocklist" hidden>
+        <form id="blocklist-form" class="input-row" novalidate>
+          <label for="blocklist-input" class="sr-only">Domain to block</label>
+          <input id="blocklist-input" class="text-input" type="text" placeholder="Add domain (e.g. suspicious.xyz)" autocomplete="off" spellcheck="false" />
+          <button id="blocklist-add-btn" class="btn btn-primary" type="submit">Block</button>
+        </form>
+        <div id="blocklist-feedback" class="inline-feedback" role="alert"></div>
+        <div id="blocklist-items" class="row-list"></div>
+      </section>
+
+      <!-- Tab 4: Settings -->
+      <section id="pane-settings" class="pane" role="tabpanel" aria-labelledby="tab-settings" hidden>
+        <div class="settings-group">
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Auto-block risky sites</div>
+              <div class="setting-desc">Redirect high-risk domains to a warning page</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-blocking" />
+              <span class="switch-track"></span>
+              <span class="sr-only">Auto-block risky sites</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Link hover preview</div>
+              <div class="setting-desc">Inspect links when hovering over them</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-hover" />
+              <span class="switch-track"></span>
+              <span class="sr-only">Link hover preview</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Gmail email scanner</div>
+              <div class="setting-desc">Analyze opened emails and inbox rows locally</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-email" />
+              <span class="switch-track"></span>
+              <span class="sr-only">Gmail email scanner</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Notifications</div>
+              <div class="setting-desc">Show alerts when a threat is blocked</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-notify" />
+              <span class="switch-track"></span>
+              <span class="sr-only">Notifications</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <div class="setting-title">Blocking threshold</div>
+              <div class="setting-desc">Block pages scoring at or above this value</div>
+            </div>
+            <div class="range-wrap">
+              <label for="set-threshold" class="sr-only">Blocking threshold</label>
+              <input id="set-threshold" class="range-input" type="range" min="30" max="95" step="5" value="70" />
+              <span id="threshold-val" class="range-val">70</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="reset-stats-btn" class="btn btn-danger" type="button">Clear scan history &amp; counters</button>
+        <div id="settings-feedback" class="inline-feedback" style="margin-top:8px;" role="status"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Runs locally on your device</span>
+      <button id="expand-view-btn" class="footer-link" type="button">Open full view</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

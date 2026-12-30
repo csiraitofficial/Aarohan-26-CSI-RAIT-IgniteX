@@ -1,0 +1,16 @@
+# Local agent skills (kept local, not pushed)
+.agents/
+
+# Python virtualenvs & caches
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary test caches
+Extension/exten-webdomain/tmp_test/
+
+# Exceeds GitHub 100 MB limit (run `python Extension/exten-email/model/mod.py` to fetch 64 MB INT8 ONNX)
+Extension/exten-email/model/model.onnx
+
+# Replaced by urlbert-tiny-v4-phishing + bastion-url-distilroberta
+Extension/exten-webdomain/models/Xenova/

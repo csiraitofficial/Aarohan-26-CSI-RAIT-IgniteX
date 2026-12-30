@@ -1,0 +1,855 @@
+/* ============================================================
+ * AegisAI Gmail Scanner Styles (PhishLens Module)
+ * Prefixed with `phishlens-` to isolate from Gmail styles.
+ * Calm, readable, GPU-composited, responsive on narrow screens.
+ * ============================================================ */
+
+:root {
+  --pl-bg: #0c0e12;
+  --pl-surface: #13161c;
+  --pl-surface-subtle: #181c24;
+  --pl-surface-hover: #1e232d;
+  --pl-border: rgba(255, 255, 255, 0.09);
+  --pl-border-strong: rgba(255, 255, 255, 0.15);
+
+  --pl-text: #eef0f4;
+  --pl-text-secondary: #a1a8b5;
+  --pl-text-muted: #868e9c;
+
+  --pl-accent: #3b82f6;
+  --pl-safe: #22c55e;
+  --pl-safe-soft: rgba(34, 197, 94, 0.12);
+  --pl-safe-border: rgba(34, 197, 94, 0.3);
+  --pl-warn: #eab308;
+  --pl-warn-soft: rgba(234, 179, 8, 0.12);
+  --pl-warn-border: rgba(234, 179, 8, 0.32);
+  --pl-danger: #ef4444;
+  --pl-danger-soft: rgba(239, 68, 68, 0.12);
+  --pl-danger-border: rgba(239, 68, 68, 0.32);
+
+  /* Light-surface readable colors for elements injected inside Gmail body */
+  --pl-gmail-safe-bg: #f0fdf4;
+  --pl-gmail-safe-border: #bbf7d0;
+  --pl-gmail-safe-text: #166534;
+  --pl-gmail-warn-bg: #fefce8;
+  --pl-gmail-warn-border: #fde68a;
+  --pl-gmail-warn-text: #854d0e;
+  --pl-gmail-danger-bg: #fef2f2;
+  --pl-gmail-danger-border: #fecaca;
+  --pl-gmail-danger-text: #991b1b;
+
+  --pl-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pl-mono: "Cascadia Mono", Consolas, Menlo, monospace;
+  --pl-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --pl-radius: 10px;
+}
+
+/* ── Risk Banner (inside Gmail message view) ────────────── */
+.phishlens-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px 0;
+  border-radius: var(--pl-radius);
+  font-family: var(--pl-font);
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  animation: phishlens-in 180ms var(--pl-ease);
+}
+
+.phishlens-banner-safe {
+  background: var(--pl-gmail-safe-bg);
+  border-color: var(--pl-gmail-safe-border);
+  color: var(--pl-gmail-safe-text);
+}
+
+.phishlens-banner-suspicious {
+  background: var(--pl-gmail-warn-bg);
+  border-color: var(--pl-gmail-warn-border);
+  color: var(--pl-gmail-warn-text);
+}
+
+.phishlens-banner-danger {
+  background: var(--pl-gmail-danger-bg);
+  border-color: var(--pl-gmail-danger-border);
+  color: var(--pl-gmail-danger-text);
+}
+
+.phishlens-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.phishlens-banner-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.phishlens-banner-text {
+  flex: 1 1 200px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.phishlens-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.65);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.phishlens-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: inherit;
+  opacity: 0.7;
+  padding: 0;
+  line-height: 1;
+  transition: opacity 140ms var(--pl-ease), background-color 140ms var(--pl-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phishlens-close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* ── Loader ─────────────────────────────────────────────── */
+.phishlens-loader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px 0;
+  border-radius: var(--pl-radius);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-family: var(--pl-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  animation: phishlens-in 160ms var(--pl-ease);
+}
+
+.phishlens-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(59, 130, 246, 0.25);
+  border-top-color: var(--pl-accent);
+  border-radius: 50%;
+  animation: phishlens-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes phishlens-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes phishlens-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes phishlens-fadeout {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ── Inline Highlights & Explanation Card ───────────────── */
+.phishlens-highlight {
+  position: relative;
+  border-radius: 4px;
+  padding: 1px 3px;
+  cursor: help;
+  transition: background-color 140ms var(--pl-ease);
+}
+
+.phishlens-highlight-high {
+  background: rgba(239, 68, 68, 0.14);
+  text-decoration: underline wavy rgba(220, 38, 38, 0.75);
+  text-underline-offset: 3px;
+}
+
+.phishlens-highlight-medium {
+  background: rgba(234, 179, 8, 0.18);
+  text-decoration: underline wavy rgba(161, 98, 7, 0.7);
+  text-underline-offset: 3px;
+}
+
+.phishlens-inline-explanation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--pl-radius);
+  font-family: var(--pl-font);
+  font-size: 12.5px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  animation: phishlens-in 180ms var(--pl-ease);
+}
+
+.phishlens-inline-explanation-high {
+  background: var(--pl-gmail-danger-bg);
+  border-color: var(--pl-gmail-danger-border);
+  color: var(--pl-gmail-danger-text);
+}
+
+.phishlens-inline-explanation-medium {
+  background: var(--pl-gmail-warn-bg);
+  border-color: var(--pl-gmail-warn-border);
+  color: var(--pl-gmail-warn-text);
+}
+
+.phishlens-inline-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 12px;
+}
+
+.phishlens-inline-score {
+  margin-left: auto;
+  font-family: var(--pl-mono);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.phishlens-inline-text {
+  color: #334155;
+  font-size: 12px;
+}
+
+.phishlens-inline-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.phishlens-inline-signal {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 550;
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+/* ── Tooltips (Inline Hover & Inbox Row Hover) ──────────── */
+.phishlens-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: min(300px, calc(100vw - 24px));
+  background: var(--pl-surface);
+  color: var(--pl-text);
+  padding: 10px 12px;
+  border-radius: var(--pl-radius);
+  border: 1px solid var(--pl-border-strong);
+  font-family: var(--pl-font);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms var(--pl-ease), transform 150ms var(--pl-ease);
+  z-index: 100000;
+  box-sizing: border-box;
+}
+
+.phishlens-highlight:hover .phishlens-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.phishlens-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--pl-text);
+}
+
+.phishlens-tooltip-header svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.phishlens-tooltip-header-high {
+  color: #f87171;
+}
+
+.phishlens-tooltip-header-medium {
+  color: #facc15;
+}
+
+.phishlens-tooltip-body {
+  color: var(--pl-text-secondary);
+}
+
+.phishlens-tooltip-signals {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.phishlens-tooltip-signal {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  background: var(--pl-surface-subtle);
+  border: 1px solid var(--pl-border);
+  color: var(--pl-text-secondary);
+}
+
+/* ── Floating Panel Toggle Button ───────────────────────── */
+.phishlens-panel-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 10005;
+  width: 40px;
+  height: 44px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border-strong);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  color: var(--pl-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 220ms var(--pl-ease),
+              background-color 140ms var(--pl-ease),
+              color 140ms var(--pl-ease),
+              border-color 140ms var(--pl-ease);
+}
+
+.phishlens-panel-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phishlens-panel-toggle:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
+}
+
+.phishlens-panel-toggle:focus-visible {
+  outline: 2px solid var(--pl-accent);
+  outline-offset: -2px;
+}
+
+.phishlens-panel-toggle.phishlens-toggle-danger {
+  color: #f87171;
+  border-color: var(--pl-danger-border);
+}
+
+.phishlens-panel-toggle.phishlens-toggle-warning {
+  color: #facc15;
+  border-color: var(--pl-warn-border);
+}
+
+.phishlens-panel-toggle.phishlens-toggle-safe {
+  color: #4ade80;
+  border-color: var(--pl-safe-border);
+}
+
+/* ── Side Panel Drawer ──────────────────────────────────── */
+.phishlens-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(360px, 100vw);
+  height: 100vh;
+  background: var(--pl-bg);
+  border-left: 1px solid var(--pl-border);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+  z-index: 10004;
+  font-family: var(--pl-font);
+  color: var(--pl-text);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 240ms var(--pl-ease);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.phishlens-panel.phishlens-panel-open {
+  transform: translateX(0);
+}
+
+.phishlens-panel-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.phishlens-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--pl-surface);
+  border-bottom: 1px solid var(--pl-border);
+  flex-shrink: 0;
+}
+
+.phishlens-panel-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phishlens-panel-logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--pl-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phishlens-panel-logo-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.phishlens-panel-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.phishlens-panel-logo-name {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--pl-text);
+  line-height: 1.2;
+}
+
+.phishlens-panel-logo-sub {
+  font-size: 11px;
+  color: var(--pl-text-muted);
+  line-height: 1.2;
+}
+
+.phishlens-panel-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--pl-border);
+  background: transparent;
+  color: var(--pl-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: background-color 140ms var(--pl-ease), color 140ms var(--pl-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phishlens-panel-close:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
+}
+
+.phishlens-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phishlens-panel-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.phishlens-panel-body::-webkit-scrollbar-thumb {
+  background: var(--pl-border-strong);
+  border-radius: 999px;
+}
+
+/* ── Origin IP Card ─────────────────────────────────────── */
+.phishlens-ip-card {
+  border-radius: 12px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  padding: 12px 14px;
+}
+
+.phishlens-ip-label {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--pl-text-muted);
+  margin-bottom: 6px;
+}
+
+.phishlens-ip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.phishlens-ip-value {
+  font-family: var(--pl-mono);
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--pl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.phishlens-ip-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--pl-border-strong);
+  background: var(--pl-surface-subtle);
+  color: var(--pl-text-secondary);
+}
+
+.phishlens-ip-badge-safe {
+  background: var(--pl-safe-soft);
+  border-color: var(--pl-safe-border);
+  color: #4ade80;
+}
+
+.phishlens-ip-badge-medium {
+  background: var(--pl-warn-soft);
+  border-color: var(--pl-warn-border);
+  color: #facc15;
+}
+
+.phishlens-ip-badge-high {
+  background: var(--pl-danger-soft);
+  border-color: var(--pl-danger-border);
+  color: #f87171;
+}
+
+.phishlens-ip-desc {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--pl-text-secondary);
+}
+
+/* ── Risk Gauge ─────────────────────────────────────────── */
+.phishlens-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+}
+
+.phishlens-gauge {
+  position: relative;
+  width: 170px;
+  height: 98px;
+}
+
+.phishlens-gauge svg {
+  width: 170px;
+  height: 98px;
+}
+
+.phishlens-gauge-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.phishlens-gauge-fill {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms var(--pl-ease), stroke 220ms var(--pl-ease);
+}
+
+.phishlens-gauge-label {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.phishlens-gauge-score {
+  font-family: var(--pl-mono);
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.phishlens-gauge-level {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.phishlens-gauge-level-low {
+  background: var(--pl-safe-soft);
+  border: 1px solid var(--pl-safe-border);
+  color: #4ade80;
+}
+
+.phishlens-gauge-level-medium {
+  background: var(--pl-warn-soft);
+  border: 1px solid var(--pl-warn-border);
+  color: #facc15;
+}
+
+.phishlens-gauge-level-high {
+  background: var(--pl-danger-soft);
+  border: 1px solid var(--pl-danger-border);
+  color: #f87171;
+}
+
+/* ── Stats Grid ─────────────────────────────────────────── */
+.phishlens-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.phishlens-stat-card {
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.phishlens-stat-value {
+  font-family: var(--pl-mono);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.phishlens-stat-label {
+  font-size: 11px;
+  color: var(--pl-text-muted);
+  margin-top: 2px;
+}
+
+/* ── Section Heading & Sentence Cards ───────────────────── */
+.phishlens-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pl-text-secondary);
+}
+
+.phishlens-sentence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phishlens-sentence-card {
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+
+.phishlens-sentence-card-high {
+  background: var(--pl-danger-soft);
+  border-color: var(--pl-danger-border);
+}
+
+.phishlens-sentence-card-medium {
+  background: var(--pl-warn-soft);
+  border-color: var(--pl-warn-border);
+}
+
+.phishlens-sentence-text {
+  font-size: 12.5px;
+  color: var(--pl-text);
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.phishlens-sentence-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phishlens-sentence-score {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--pl-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.phishlens-sentence-score-high {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.phishlens-sentence-score-medium {
+  background: rgba(234, 179, 8, 0.2);
+  color: #fde68a;
+}
+
+.phishlens-sentence-explanation {
+  font-size: 11.5px;
+  color: var(--pl-text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Empty State ────────────────────────────────────────── */
+.phishlens-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--pl-text-muted);
+  margin: auto 0;
+}
+
+.phishlens-panel-empty-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  color: var(--pl-text-muted);
+}
+
+.phishlens-panel-empty-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.phishlens-panel-empty-text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--pl-text-secondary);
+}
+
+.phishlens-rescan-btn {
+  margin-top: 14px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--pl-border-strong);
+  background: var(--pl-surface);
+  color: var(--pl-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--pl-ease), border-color 140ms var(--pl-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phishlens-rescan-btn:hover {
+    background: var(--pl-surface-hover);
+  }
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.phishlens-panel-footer {
+  padding: 10px 16px;
+  background: var(--pl-surface);
+  border-top: 1px solid var(--pl-border);
+  font-size: 11px;
+  color: var(--pl-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.phishlens-panel-footer svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phishlens-panel,
+  .phishlens-panel-toggle,
+  .phishlens-banner,
+  .phishlens-loader,
+  .phishlens-inline-explanation,
+  .phishlens-tooltip,
+  .phishlens-gauge-fill {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
