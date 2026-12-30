@@ -1,0 +1,413 @@
+/* ============================================================
+ * AegisAI Content Script Styles (Link Hover & Notifications)
+ * Scoped, calm neutral surface, zero neon glow, responsive.
+ * ============================================================ */
+
+#aegis-tooltip {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  width: min(340px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  pointer-events: auto !important;
+  border-radius: 12px !important;
+  background: #13161c !important;
+  color: #eef0f4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  animation: aegis-tooltip-in 160ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+#aegis-tooltip *,
+#aegis-tooltip *::before,
+#aegis-tooltip *::after {
+  box-sizing: border-box !important;
+}
+
+@keyframes aegis-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#aegis-tooltip.aegis-critical,
+#aegis-tooltip.aegis-high {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+#aegis-tooltip.aegis-medium {
+  border-color: rgba(234, 179, 8, 0.38) !important;
+}
+
+#aegis-tooltip.aegis-low {
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+#aegis-tooltip.aegis-safe {
+  border-color: rgba(34, 197, 94, 0.32) !important;
+}
+
+.aegis-tooltip-wrap {
+  padding: 0 !important;
+  color: #eef0f4 !important;
+}
+
+.aegis-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 9px 12px !important;
+  background: #181c24 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.aegis-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  color: #eef0f4 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.aegis-logo svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: #3b82f6 !important;
+}
+
+.aegis-mode-tag {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: #868e9c !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+}
+
+.aegis-scanning {
+  font-size: 11px !important;
+  color: #a1a8b5 !important;
+}
+
+.aegis-close-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  color: #868e9c !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              color 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.aegis-close-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #eef0f4 !important;
+}
+
+.aegis-close-btn:focus-visible {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 1px !important;
+}
+
+.aegis-loading-bar {
+  height: 2px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+}
+
+.aegis-loading-bar-inner {
+  height: 100% !important;
+  width: 45% !important;
+  background: #3b82f6 !important;
+  animation: aegis-loading 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+@keyframes aegis-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+.aegis-score-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px !important;
+}
+
+.aegis-ring {
+  width: 48px !important;
+  height: 48px !important;
+  flex-shrink: 0 !important;
+}
+
+.aegis-score-info {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.aegis-label {
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.2 !important;
+}
+
+.aegis-hostname {
+  font-family: "Cascadia Mono", Consolas, Menlo, monospace !important;
+  font-size: 11px !important;
+  color: #a1a8b5 !important;
+  margin-top: 2px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.aegis-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-top: 6px !important;
+}
+
+.aegis-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #a1a8b5 !important;
+}
+
+.aegis-https-ok {
+  background: rgba(34, 197, 94, 0.1) !important;
+  border-color: rgba(34, 197, 94, 0.28) !important;
+  color: #4ade80 !important;
+}
+
+.aegis-https-bad {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.28) !important;
+  color: #f87171 !important;
+}
+
+.aegis-age-chip-new {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.28) !important;
+  color: #f87171 !important;
+}
+
+.aegis-age-chip-recent {
+  background: rgba(234, 179, 8, 0.1) !important;
+  border-color: rgba(234, 179, 8, 0.28) !important;
+  color: #facc15 !important;
+}
+
+.aegis-age-chip-old {
+  background: rgba(34, 197, 94, 0.1) !important;
+  border-color: rgba(34, 197, 94, 0.28) !important;
+  color: #4ade80 !important;
+}
+
+.aegis-divider {
+  height: 1px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.aegis-flags-list {
+  padding: 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  max-height: 180px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+
+.aegis-flags-list::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+.aegis-flags-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+}
+
+.aegis-flag {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  color: #eef0f4 !important;
+  background: #181c24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.aegis-flag-critical,
+.aegis-flag-high {
+  background: rgba(239, 68, 68, 0.09) !important;
+  border-color: rgba(239, 68, 68, 0.26) !important;
+}
+
+.aegis-flag-medium {
+  background: rgba(234, 179, 8, 0.09) !important;
+  border-color: rgba(234, 179, 8, 0.26) !important;
+}
+
+.aegis-flag-safe {
+  background: rgba(34, 197, 94, 0.08) !important;
+  border-color: rgba(34, 197, 94, 0.24) !important;
+  color: #d1fae5 !important;
+}
+
+.aegis-flag-phrase-head {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #f87171 !important;
+}
+
+.aegis-flag-phrase-term {
+  font-family: "Cascadia Mono", Consolas, Menlo, monospace !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #eef0f4 !important;
+}
+
+.aegis-flag-phrase-desc {
+  font-size: 11px !important;
+  color: #a1a8b5 !important;
+}
+
+.aegis-actions {
+  display: flex !important;
+  gap: 8px !important;
+  padding: 10px 12px 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.aegis-btn {
+  flex: 1 !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+              transform 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.aegis-btn:active {
+  transform: scale(0.97) !important;
+}
+
+.aegis-btn-block {
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.32) !important;
+}
+
+.aegis-btn-block:hover {
+  background: rgba(239, 68, 68, 0.22) !important;
+}
+
+.aegis-btn-proceed {
+  background: transparent !important;
+  color: #eef0f4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.aegis-btn-proceed:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ── Toast Notifications ────────────────────────────────── */
+.aegis-notif {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  z-index: 2147483647 !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  color: #eef0f4 !important;
+  background: #181c24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-8px) !important;
+  opacity: 0 !important;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+              opacity 180ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+  max-width: min(340px, calc(100vw - 32px)) !important;
+  pointer-events: none !important;
+}
+
+.aegis-notif-show {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+}
+
+.aegis-notif-info {
+  border-color: rgba(56, 189, 248, 0.36) !important;
+}
+
+.aegis-notif-warning {
+  border-color: rgba(234, 179, 8, 0.38) !important;
+}
+
+.aegis-notif-danger {
+  border-color: rgba(239, 68, 68, 0.42) !important;
+}
+
+.aegis-notif-success {
+  border-color: rgba(34, 197, 94, 0.38) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aegis-tooltip,
+  .aegis-loading-bar-inner,
+  .aegis-notif,
+  .aegis-btn,
+  .aegis-close-btn {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes aegis-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}

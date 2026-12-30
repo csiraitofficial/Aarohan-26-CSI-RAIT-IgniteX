@@ -1,0 +1,18 @@
+{
+  "id2label": {
+    "0": "legitimate_email",
+    "1": "phishing_url",
+    "2": "legitimate_url",
+    "3": "phishing_url_alt"
+  },
+  "label2id": {
+    "legitimate_email": 0,
+    "phishing_url": 1,
+    "legitimate_url": 2,
+    "phishing_url_alt": 3
+  },
+  "phishing_label_indices": [1, 3],
+  "max_position_embeddings": 512,
+  "model_type": "distilbert",
+  "source_model": "cybersectony/phishing-email-detection-distilbert_v2.4.1"
+}

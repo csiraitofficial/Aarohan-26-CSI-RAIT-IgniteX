@@ -1,0 +1,95 @@
+{
+  "manifest_version": 3,
+  "name": "AegisAI — Web & Email Security",
+  "version": "3.0.0",
+  "version_name": "3.0.0-unified",
+  "description": "Local, privacy-first phishing protection for the web and Gmail. Inspects URLs on hover, blocks malicious domains, and analyzes email content on-device.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "webNavigation",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "exten-webdomain/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "exten-webdomain/transformers.js",
+        "exten-webdomain/content.js"
+      ],
+      "css": [
+        "exten-webdomain/content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "exten-email/lib/ort.min.js",
+        "exten-email/lib/tokenizer.js",
+        "exten-email/content.js"
+      ],
+      "css": [
+        "exten-email/styles/phishlens.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "AegisAI — Web & Email Security",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "exten-webdomain/icons/icon16.png",
+      "48": "exten-webdomain/icons/icon48.png",
+      "128": "exten-webdomain/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "exten-webdomain/icons/icon16.png",
+    "48": "exten-webdomain/icons/icon48.png",
+    "128": "exten-webdomain/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.js",
+        "styles/*",
+        "exten-webdomain/icons/*",
+        "exten-webdomain/ort-wasm*.wasm",
+        "exten-webdomain/transformers.js",
+        "exten-webdomain/models/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "exten-email/model/*",
+        "exten-email/lib/*.wasm",
+        "exten-email/lib/*.js"
+      ],
+      "matches": [
+        "https://mail.google.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
