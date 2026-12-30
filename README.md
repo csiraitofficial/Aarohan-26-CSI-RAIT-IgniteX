@@ -1,168 +1,128 @@
-# Aarohan-26-CSI-RAIT-IgniteX
+<div align="center">
 
-# Aegis AI 🛡️
+# AegisAI — Web & Email Security
 
-**AI-powered phishing detection for Gmail — runs entirely in-browser.**
+**Privacy-first phishing detection for websites and Gmail — running 100% locally in your browser.**
 
-PhishLens is a Chrome Extension (Manifest V3) that detects phishing emails inside Gmail using hybrid AI + rule-based analysis. No backend, no API calls — everything runs locally on your machine.
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-3b82f6?style=flat-square)](Extension/manifest.json)
+[![ONNX Runtime Web](https://img.shields.io/badge/Inference-ONNX%20%2B%20Transformers.js-22c55e?style=flat-square)](Extension/MODEL_RESEARCH.md)
+[![Privacy First](https://img.shields.io/badge/Privacy-100%25%20On--Device-0f172a?style=flat-square)](#-overview)
 
-## Features
+</div>
 
-- 🤖 **AI-powered detection** — Real DistilBERT model via ONNX Runtime Web
-- 🔍 **Rule-based analysis** — urgency, fear, authority impersonation, suspicious URL detection
-- 📊 **Risk scoring** — combines all signals into low/medium/high risk per sentence
-- 💬 **Explainable results** — hover over highlighted sentences for detailed reasoning
-- 🎨 **Beautiful UI** — color-coded banner + inline sentence highlights + animated tooltips
-- 🔒 **Privacy-first** — zero network requests, all processing on-device
+---
 
-## Setup
+## Overview
 
-### Prerequisites
+**AegisAI** unifies two local security modules into a single Chrome Manifest V3 extension:
 
-- **Python 3.8+** with pip
-- **Google Chrome** browser
+<div align="center">
 
-### Step 1: Export the ONNX Model
+| Module | What It Does | Local AI & Signals |
+| :--- | :--- | :--- |
+| **Web Shield** | Inspects active tabs, link hovers, and blocks high-risk sites before load | **DistilRoBERTa** (`81.8 MB`) + **URLBERT-tiny-v4** (`4.0 MB`) ensemble, anti-evasion heuristics, RDAP/SSL domain age |
+| **Gmail Scanner** | Scans inbox rows on hover and opened emails with inline highlights & side drawer | **DistilBERT v2.4.1** (4-class ONNX), **IP Risk ONNX**, BEC/urgency rules, zero-width & homograph normalization |
 
-Install Python dependencies and run the export script:
+</div>
 
-```bash
-pip install optimum[onnxruntime] transformers torch
-python model/mod.py
+No external API receives your browsing history or email text — all tokenization, neural inference, and blocking execute on-device.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Web["Web Shield (All Pages)"]
+    U["Active Tab / Link Hover"] --> H["Anti-Evasion & Heuristics\n(Punycode, Open Redirect, Entropy, @)"]
+    U --> M1["DistilRoBERTa INT8\n(0.65 weight)"]
+    U --> M2["URLBERT-tiny-v4 INT8\n(0.35 weight)"]
+    H --> F["Calibrated Risk Score (0-100)\n+ RDAP / SSL Age"]
+    M1 --> F
+    M2 --> F
+    F -->|">= Threshold"| B["declarativeNetRequest\n+ blocked.html"]
+    F -->|"< Threshold"| T["Hover Tooltip & Popup"]
+  end
+
+  subgraph Gmail["Gmail Scanner (mail.google.com)"]
+    G["Inbox Row / Opened Email"] --> N["Normalize & Split\n(Zero-Width & Homoglyph Strip)"]
+    N --> E["DistilBERT Email ONNX\n(4-Class: probs[1] + probs[3])"]
+    N --> R["BEC, Urgency, Fear,\nURL & IP Risk ONNX"]
+    E --> P["Banner + Inline Highlights\n+ Side Panel Drawer"]
+    R --> P
+  end
+
+  F --> S[("chrome.storage.local\nUnified Activity & Blocklist")]
+  P --> S
 ```
 
-This downloads the `cybersectony/phishing-email-detection-distilbert_v2.4.1` model from Hugging Face and exports:
-- `model/model.onnx` — the ONNX model
-- `model/vocab.json` — tokenizer vocabulary
-- `model/config.json` — label mapping
+---
 
-### Step 2: Load the Extension
+## Extension Output
 
-1. Open **chrome://extensions** in Chrome
-2. Enable **Developer mode** (top-right toggle)
-3. Click **Load unpacked** → select the `Pishlens` folder
-4. Navigate to **Gmail** → open any email
-5. PhishLens will automatically scan and show results
+<div align="center">
 
-> **Note:** The extension works with or without the ONNX model. Without the model files, it falls back to keyword-based heuristics.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/popup-safe.png" alt="AegisAI Popup — Safe Domain" width="100%" />
+      <br />
+      <sub><b>Web Shield — Safe Domain</b>: Live domain score, HTTPS &amp; RDAP age check, and module status.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/popup-caution.jpg" alt="AegisAI Popup — Caution & Manual URL Scan" width="100%" />
+      <br />
+      <sub><b>Web Shield — Caution &amp; Manual Scan</b>: Badge risk indicator (30%) and manual URL inspection.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/gmail-inbox-hover.jpg" alt="Gmail Inbox Row Hover Tooltip" width="100%" />
+      <br />
+      <sub><b>Gmail — Inbox Hover Preview</b>: Instant phishing risk tooltip before opening an email.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/gmail-email-panel.png" alt="Gmail Opened Email Banner, Highlights, and Side Panel" width="100%" />
+      <br />
+      <sub><b>Gmail — Email Analysis &amp; Side Panel</b>: Inline sentence highlights, risk banner, and detailed drawer.</sub>
+    </td>
+  </tr>
+</table>
 
-## How It Works
+</div>
 
-```
-Email opened → Extract text → Split sentences → For each sentence:
-  ├─ ONNX model inference (DistilBERT phishing probability)
-  ├─ Urgency keyword detection
-  ├─ Fear/threat language detection
-  ├─ Authority impersonation detection
-  ├─ Suspicious URL analysis
-  └─ Combined risk score → Highlight + Explain
-```
+---
 
-### Risk Scoring
+## File Structure
 
-| Signal | Weight |
-|--------|--------|
-| ONNX high probability (>0.75) | +3 |
-| Urgency language | +2 |
-| Fear/threat language | +2 |
-| Suspicious URL | +3 |
-| Authority mismatch | +2 |
-
-| Total Score | Risk Level |
-|-------------|------------|
-| 0–2 | 🟢 Low |
-| 3–5 | 🟡 Medium |
-| 6+ | 🔴 High |
-
-## Test Emails
-
-### 🔴 Phishing Email (expect red banner)
-
-Send this to yourself and open it in Gmail:
-
-```
-Subject: URGENT: Your account has been suspended
-
-Dear user,
-
-Your account has been suspended due to suspicious activity.
-You must verify your identity immediately to avoid permanent deletion.
-
-Click here to verify: http://secure-banking.xyz/verify?id=12345
-
-If you do not act now, legal action will be taken against you.
-This is your final warning from the HR department.
-
-Regards,
-Account Security Team
+```text
+AEGISAI/
+├── docs/screenshots/              # Extension UI output screenshots
+└── Extension/
+    ├── manifest.json              # Unified MV3 manifest (Web Shield + Gmail Scanner)
+    ├── popup.html / popup.js      # Unified 4-tab popup & expandable dashboard
+    ├── blocked.html / blocked.js  # Warning page for blocked domains
+    ├── styles/                    # Shared design tokens & popup styles
+    ├── exten-webdomain/           # Web Shield worker, hover script & URL ONNX models
+    ├── exten-email/               # Gmail Scanner script, styles & email/IP ONNX models
+    ├── tests/eval_accuracy.mjs    # Local URL feature & anti-evasion evaluation suite
+    └── MODEL_RESEARCH.md          # Hugging Face model benchmarks & accuracy audit
 ```
 
-### 🟡 Mildly Suspicious Email (expect yellow banner)
+---
 
-```
-Subject: Important: Update your account information
+## Quick Start
 
-Hi there,
-
-We noticed some changes to your account.
-Please update your information at your earliest convenience.
-
-Visit our website to update: https://bit.ly/acct-update
-
-Thank you,
-Support Team
-```
-
-### 🟢 Safe Email (expect green banner)
-
-```
-Subject: Team lunch on Friday
-
-Hey everyone,
-
-Just a reminder that we have a team lunch this Friday at 12:30 PM
-at the usual place. Please let me know if you have any dietary restrictions.
-
-Looking forward to seeing everyone there!
-
-Best,
-Sarah
-```
-
-## Project Structure
-
-```
-Pishlens/
-├── manifest.json            # MV3 manifest (CSP + WASM support)
-├── content.js               # Main script (all modules in single IIFE)
-├── styles/
-│   └── phishlens.css        # Scoped CSS (phishlens-* prefix)
-├── assets/
-│   ├── icon16.png           # Extension icons
-│   ├── icon48.png
-│   └── icon128.png
-├── model/
-│   ├── mod.py               # Python script to export ONNX model
-│   ├── model.onnx           # DistilBERT model (generated by mod.py)
-│   ├── vocab.json           # Tokenizer vocabulary (generated by mod.py)
-│   ├── config.json          # Model config (generated by mod.py)
-│   └── README.js            # Legacy placeholder
-├── lib/
-│   ├── ort.min.js           # ONNX Runtime Web v1.17.0
-│   ├── ort-wasm-simd.wasm   # WASM backend (SIMD)
-│   ├── ort-wasm.wasm        # WASM backend (fallback)
-│   ├── tokenizer.js         # WordPiece tokenizer for DistilBERT
-│   └── README.js            # Legacy placeholder
-└── README.md                # This file
-```
-
-## Privacy
-
-PhishLens is designed with a privacy-first architecture:
-
-- ❌ No backend server
-- ❌ No external API calls
-- ❌ No data collection or analytics
-- ❌ No transmission of email content
-- ✅ All analysis runs locally on your device
-- ✅ Email content stays in your browser
+1. **Optional (Email INT8 Model)**: Fetch the 64 MB quantized DistilBERT email model:
+   ```bash
+   pip install huggingface_hub transformers
+   python Extension/exten-email/model/mod.py
+   ```
+2. **Load in Chrome**:
+   - Open `chrome://extensions` and enable **Developer mode**.
+   - Click **Load unpacked** and select the `Extension/` folder.
+   - Pin **AegisAI — Web & Email Security** and open any website or Gmail message.
+3. **Run Local Accuracy Suite**:
+   ```bash
+   node Extension/tests/eval_accuracy.mjs
+   ```
